@@ -44,6 +44,7 @@ print(quantity_series.ndim)
 print(quantity_series.shape)
 
 # 👩🏾‍🏫 Illustration 3
+print("\nIllustration 3")
 quantity_df = df[["quantity"]]
 
 print(f"\n Illsutration 3")
@@ -56,7 +57,7 @@ print(quantity_df.ndim)
 print(quantity_df.shape)
 
 
-# 👩🏾‍🏫Illustration
+# 👩🏾‍🏫Illustration 4
 df["inventory_value"] = df["quantity"] * df["unit_cost"]
 
 print("\nIllustration 4")
