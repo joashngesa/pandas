@@ -27,7 +27,7 @@ enterprise_total = inventory_value.sum()
 
 
 print("...")
-print("📜 ILLUSTRATION 1\n")
+print("📜 ILLUSTRATION 2\n")
 print("Inventory quantities:")
 print(inventory)
 
@@ -60,7 +60,6 @@ before business classification.
 Valid quantities must be between 0 and 500 inclusive.
 """
 
-import numpy as np
 
 quantity = np.array([120, -15, 85, 600, 0, 200, 450, -8, 320, 500])
 

@@ -76,16 +76,66 @@ freight_cost = [[85], [120], [155], [110]]
 
 np_purchase_qt = np.array(purchase_quantity)
 np_unit_cost = np.array(unit_cost)
-freight_cost = np.array(freight_cost)
+np_freight_cost = np.array(freight_cost)
+
+print("\npurchase_quantity shape")
+print(np_purchase_qt.shape)
+
+print("\nunit_cost shape")
+print(np_unit_cost.shape)
+
+print("\nfreight_cost shape")
+print(np_freight_cost.shape)
+
+print("\npurchase_qt")
+print(purchase_quantity)
 
 merchandise_cost = np_purchase_qt * np_unit_cost
+print("\nmerchandise cost")
 print(merchandise_cost)
+print(merchandise_cost.shape)
+
 print("\ntot_merchandise_per_centre")
-tot_merchandise_per_centre = np_purchase_qt.sum(axis=0)
+tot_merchandise_per_centre = merchandise_cost.sum(axis=1)
 print(tot_merchandise_per_centre)
-print("tot_merchandise_per_product")
-tot_merchandise_per_product = np_purchase_qt.sum(axis=1)
+print(tot_merchandise_per_centre.shape)
+
+print("\ntot_merchandise_per_product")
+tot_merchandise_per_product = merchandise_cost.sum(axis=0)
 print(tot_merchandise_per_product)
-print("enterprise_merchandise_cost")
-enterprise_merchandise_cost = np_purchase_qt.sum()
+
+print("\nenterprise_merchandise_cost")
+enterprise_merchandise_cost = merchandise_cost.sum()
 print(enterprise_merchandise_cost)
+
+freight_per_centre = np_freight_cost.reshape(-1)
+
+procurement_cost_per_centre = tot_merchandise_per_centre + freight_per_centre
+
+enterprise_procurement_cost = procurement_cost_per_centre.sum()
+
+# Merchandise aggregation reconciliation
+
+product_reconciliation = np.isclose(
+    tot_merchandise_per_product.sum(), enterprise_merchandise_cost
+)
+
+centre_reconciliation = np.isclose(
+    tot_merchandise_per_centre.sum(), enterprise_merchandise_cost
+)
+
+# Freight reconciliation
+
+actual_freight = procurement_cost_per_centre - tot_merchandise_per_centre
+
+freight_reconciliation = np.isclose(actual_freight, freight_per_centre).all()
+
+print(f"Procurement cost: {enterprise_procurement_cost}")
+
+print(f"Product reconciliation: {product_reconciliation}")
+
+print(f"Centre reconciliation: {centre_reconciliation}")
+
+print(f"Freight reconciliation: {freight_reconciliation}")
+
+print(f"Procurement cost shape: {procurement_cost_per_centre.shape}")
