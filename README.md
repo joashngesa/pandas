@@ -1,7 +1,5 @@
 # PANDAS GUIDELINE
 
-
-
 ## Pandas
 
 - [ ] Pandas for data manipulation
