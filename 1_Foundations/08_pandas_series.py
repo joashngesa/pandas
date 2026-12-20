@@ -35,8 +35,14 @@ purchase_value = purchase_qt * item_price
 print(purchase_value)
 
 print(f"\nIdentify SKUs with prices but no corresponding purchase quantity")
-target_sku = item_price.notna() & purchase_qt.isna()
-print(item_price.loc[target_sku])
+missing_prices = purchase_qt.index.difference(item_price.index)
+
+missing_quantities = item_price.index.difference(purchase_qt.index)
+
+print(f"\nmissing prices")
+print(missing_prices)
+print(f"\nmissing quantities")
+print(missing_quantities)
 
 print(f"\nProduce a valid purchase valuation Series")
 valid_purchase_value_mask = purchase_value.notna()
@@ -48,14 +54,12 @@ tot_valid_purchase = valid_purchase_value.sum()
 print(tot_valid_purchase)
 
 print(f"Apply a 7.5% procurement surcharge to valid purchase values.")
-proc_discount = valid_purchase_value * 0.075
-discounted_purchase = valid_purchase_value.copy()
-discounted_purchase = discounted_purchase - proc_discount
-print(discounted_purchase)
+final_purchase_value = valid_purchase_value * 1.075
+print(final_purchase_value)
 
 print(f"\ndentify the SKU with the highest final purchase value")
-highest_sku = valid_purchase_value.idxmax()
-highest_value = valid_purchase_value.max()
+highest_sku = final_purchase_value.idxmax()
+highest_value = final_purchase_value.max()
 print(f"max_sku: {highest_sku} | max_value: {highest_value}")
 
 """

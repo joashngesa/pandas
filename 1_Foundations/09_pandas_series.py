@@ -69,7 +69,7 @@ is_compliant = (
     (converted_temp.notna())
     & (~is_missing)
     & (~is_invalid_sensor)
-    & ((converted_temp >= 2) | (converted_temp <= 8))
+    & ((converted_temp >= 2) & (converted_temp <= 8))
 )
 condition = [
     mask.fillna(False).to_numpy(dtype=bool)

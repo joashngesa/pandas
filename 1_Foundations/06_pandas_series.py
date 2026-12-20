@@ -41,14 +41,14 @@ print(stock_size)
 print("stock dimension")
 print(stock_dim)
 
-unique_index = stock_qt.index.unique
+unique_index = stock_qt.index.unique()
 print(f"\nunique index labels")
 print(unique_index)
 
-first_record = stock_qt.iloc[0]
-last_3_records = stock_qt.iloc[3:]
+first_record = stock_qt.head(3)
+last_3_records = stock_qt.head(3)
 
-print(f"\nfirst record")
+print(f"\nfirst three record")
 print(first_record)
 print("last three records")
 print(last_3_records)

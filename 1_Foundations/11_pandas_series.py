@@ -78,9 +78,11 @@ is it accurate to say that the percentage can be deduced from frequency
 distribution?
 """
 
-valid_count = valid_status.count()
-invalid_count = invalid_status.count()
-original_count = shpmt_status.count()
+valid_count = valid_status.size
+invalid_count = invalid_status.size
+original_count = shpmt_status.size
+
+assert original_count == valid_count + invalid_count
 
 if valid_count + invalid_count == original_count:
     print("passed count validation check ✅")

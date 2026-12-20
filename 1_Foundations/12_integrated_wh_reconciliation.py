@@ -100,7 +100,7 @@ opening_stock_index = opening_stock.index
 opening_stock_count = opening_stock.size
 opening_stock_dtype = opening_stock.dtype
 op_stock_dup_mask = opening_stock.index.duplicated(keep=False)
-opening_stock_dup = opening_stock.loc[op_stock_dup_mask].sum()
+opening_stock_dup = opening_stock.loc[op_stock_dup_mask].size
 print(f"\nopening stock")
 print(opening_stock_index)
 print(opening_stock_count)
@@ -193,30 +193,32 @@ print(invalid_stocktake)
 
 
 # Stage 3: 🔛 Index alignment 🟰
+
 # Inbound stock alignment
 print(f"\nStage 3: 🔛 Index alignment 🟰\n")
-aligned_inb_stock = valid_inb_stock.reindex(valid_open_stock.index)
-is_missing_inb_stock = ~valid_open_stock.index.isin(valid_inb_stock.index)
+aligned_inb_stock = valid_inb_stock.reindex(opening_stock.index)
+is_missing_inb_stock = ~opening_stock.index.isin(valid_inb_stock.index)
 final_inb_stock = aligned_inb_stock.where(~is_missing_inb_stock, 0)
 print("final aligned inbound stock")
 print(final_inb_stock)
 
 # shipped stock alignment
-aligned_shipped_stock = valid_shipped_stock.reindex(valid_inb_stock.index)
-is_missing_shp_stock = ~valid_inb_stock.index.isin(valid_shipped_stock.index)
+aligned_shipped_stock = valid_shipped_stock.reindex(opening_stock.index)
+is_missing_shp_stock = ~opening_stock.index.isin(valid_shipped_stock.index)
 final_shipped_stock = aligned_shipped_stock.where(~is_missing_shp_stock, 0)
 print(f"\nfinal aligned shipped stock")
 print(final_shipped_stock)
 
 # stocktake alignment
-aligned_stocktake = valid_stocktake.reindex(valid_shipped_stock.index)
-is_missing_stocktake = ~valid_shipped_stock.index.isin(valid_stocktake.index)
+aligned_stocktake = valid_stocktake.reindex(opening_stock.index)
+is_missing_stocktake = ~opening_stock.index.isin(valid_stocktake.index)
 final_stocktake = aligned_stocktake.where(~is_missing_stocktake, 0)
 print(f"\nfinal aligned stocktake")
 print(final_stocktake)
 
 
 # Stage 4: 🔃 Transformation ➕➖
+
 print(f"\n🔃 Transformation ➕➖\n")
 
 # Opening inventory + Received - Dispatched
@@ -235,6 +237,8 @@ print(stock_variance)
 
 
 # Stage 5: Classification
+
+
 def variance_class(value):
     # i included = 20 for variability purposes for learning
     if value >= 20:
@@ -255,12 +259,15 @@ print(f"\nclassification")
 print(classification)
 
 
-# Stage 5: ➕ Investigation summary ⛑️
+# Stage : ➕ Investigation summary ⛑️
+
 print(f"\n➕ Investigation summary ⛑️ \n")
+
 recognised_sku = expected_closing_inventory.size
 reconciled_sku = reconciled_stock.size
 unreconciled_sku = unreconciled_stock.size
 summary_metrics_count = classification.value_counts()
+
 print(f"recognised sku: {recognised_sku}")
 print(f"reconciled sku: {reconciled_sku}")
 print(f"unreconciled sku: {unreconciled_sku}")
