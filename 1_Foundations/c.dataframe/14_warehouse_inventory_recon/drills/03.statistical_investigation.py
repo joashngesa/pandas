@@ -43,6 +43,7 @@ std_stockonhand = std_stockonhand.round(2)
 tbl_columns = raw_df.columns
 tbl_columns_count = raw_df.count()
 
+print(f"\n📊 full summary")
 print(full_summ)
 print(f"\n")
 print(f"minimum stock_on_hand: {min_stockonhand}")

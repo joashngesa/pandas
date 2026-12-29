@@ -1,0 +1,6 @@
+snapshot_date,warehouse_id,product_id,category,stock_on_hand,reserved_stock,damaged_stock,reorder_point,unit_cost,supplier_id
+2026-12-25,YYC,P003,Packaging,950,200.0,15,300,2.4,S003
+2026-12-25,YYC,P003,Packaging,950,200.0,15,300,2.4,S003
+2026-12-25,YEG,P007,Packaging,500,100.0,5,200,,S003
+2026-12-25,YQF,P007,Packaging,350,,3,200,3.25,S003
+2026-12-25,YQL,P007,Packaging,200,60.0,2,200,3.25,

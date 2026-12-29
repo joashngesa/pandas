@@ -1,0 +1,7 @@
+0,1
+record_count,36
+is_file_empty,False
+columns_count,10
+unique_dataset,True
+columns_list,"['snapshot_date', 'warehouse_id', 'product_id', 'category', 'stock_on_hand', 'reserved_stock', 'damaged_stock', 'reorder_point', 'unit_cost', 'supplier_id']"
+memory_bytes,11439

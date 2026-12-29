@@ -20,8 +20,12 @@ rec_dimension = df.ndim
 rec_columns = df.columns
 rec_index = df.index
 is_rec_empty = df.empty
+print(f"\nis the file empty? {is_rec_empty}")
 rec_dtype = df.dtypes
-rec_info = df.info()
+
+rec_info = df.describe(include="all")
+print(f"\nrecord description \n")
+print(rec_info)
 memory_use = df.memory_usage(deep=True).sum()
 is_index_unique = df.index.is_unique
 unique_idx = df.index.unique()
